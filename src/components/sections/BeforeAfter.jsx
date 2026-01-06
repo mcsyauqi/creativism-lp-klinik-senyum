@@ -1,7 +1,5 @@
 import { useState, useRef } from "react";
 import { beforeAfterCases } from "../../data/content";
-import Container from "../ui/Container";
-import SectionHeader from "../ui/SectionHeader";
 
 const ComparisonSlider = ({ beforeImage, afterImage, title }) => {
   const [sliderPosition, setSliderPosition] = useState(50);
@@ -36,7 +34,7 @@ const ComparisonSlider = ({ beforeImage, afterImage, title }) => {
   return (
     <div
       ref={containerRef}
-      className="relative aspect-[4/3] rounded-2xl overflow-hidden cursor-ew-resize select-none"
+      className="relative aspect-[4/3] rounded-2xl overflow-hidden cursor-ew-resize select-none shadow-xl"
       onMouseDown={handleMouseDown}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
@@ -73,10 +71,11 @@ const ComparisonSlider = ({ beforeImage, afterImage, title }) => {
         {/* Slider Handle */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center">
           <svg
-            className="w-6 h-6 text-primary"
+            className="w-6 h-6"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
+            style={{ color: '#0891B2' }}
           >
             <path
               strokeLinecap="round"
@@ -92,7 +91,10 @@ const ComparisonSlider = ({ beforeImage, afterImage, title }) => {
       <div className="absolute bottom-4 left-4 bg-black/70 text-white px-3 py-1 rounded-full text-sm font-medium">
         Before
       </div>
-      <div className="absolute bottom-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
+      <div
+        className="absolute bottom-4 right-4 text-white px-3 py-1 rounded-full text-sm font-medium"
+        style={{ backgroundColor: '#0891B2' }}
+      >
         After
       </div>
     </div>
@@ -103,40 +105,44 @@ export const BeforeAfter = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="py-20 bg-background">
-      <Container>
-        <SectionHeader
-          title="Transformasi Senyum Nyata"
-          subtitle="Hasil kerja tim kami yang berbicara lebih keras dari kata-kata"
-        />
-        <p className="text-center text-sm text-gray-500 -mt-8 mb-12">
-          *Hasil dapat bervariasi untuk setiap individu
-        </p>
+    <section className="py-20" style={{ backgroundColor: '#F0FDFA' }}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style={{ color: '#0F172A' }}>
+            Transformasi Senyum Nyata
+          </h2>
+          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-2" style={{ color: '#6B7280' }}>
+            Hasil kerja tim kami yang berbicara lebih keras dari kata-kata
+          </p>
+          <p className="text-sm" style={{ color: '#9CA3AF' }}>
+            *Hasil dapat bervariasi untuk setiap individu
+          </p>
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Slider Navigation */}
-          <div className="space-y-4">
+          <div className="space-y-4 order-2 lg:order-1">
             {beforeAfterCases.map((caseItem, index) => (
               <button
                 key={index}
                 onClick={() => setActiveIndex(index)}
                 className={`w-full text-left p-4 rounded-2xl transition-all duration-300 ${
                   activeIndex === index
-                    ? "bg-primary text-white shadow-lg"
-                    : "bg-white hover:bg-gray-50"
+                    ? "text-white shadow-lg"
+                    : "bg-white hover:bg-gray-50 shadow-md"
                 }`}
+                style={activeIndex === index ? { backgroundColor: '#0891B2' } : {}}
               >
                 <h4
-                  className={`font-bold text-lg mb-1 ${
-                    activeIndex === index ? "text-white" : "text-secondary"
-                  }`}
+                  className="font-bold text-lg mb-1"
+                  style={{ color: activeIndex === index ? 'white' : '#0F172A' }}
                 >
                   {caseItem.treatment}
                 </h4>
                 <p
-                  className={`text-sm ${
-                    activeIndex === index ? "text-white/80" : "text-gray-500"
-                  }`}
+                  className="text-sm"
+                  style={{ color: activeIndex === index ? 'rgba(255,255,255,0.8)' : '#6B7280' }}
                 >
                   {caseItem.details}
                 </p>
@@ -145,7 +151,7 @@ export const BeforeAfter = () => {
           </div>
 
           {/* Active Case Display */}
-          <div>
+          <div className="order-1 lg:order-2">
             <ComparisonSlider
               beforeImage={beforeAfterCases[activeIndex].beforeImage}
               afterImage={beforeAfterCases[activeIndex].afterImage}
@@ -155,28 +161,31 @@ export const BeforeAfter = () => {
             {/* Case Details */}
             <div className="mt-6 bg-white rounded-2xl p-6 shadow-lg">
               <div className="flex items-center justify-between mb-4">
-                <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                <span
+                  className="px-3 py-1 rounded-full text-sm font-medium"
+                  style={{ backgroundColor: 'rgba(8, 145, 178, 0.1)', color: '#0891B2' }}
+                >
                   {beforeAfterCases[activeIndex].treatment}
                 </span>
-                <span className="text-gray-500 text-sm">
+                <span className="text-sm" style={{ color: '#6B7280' }}>
                   {beforeAfterCases[activeIndex].duration}
                 </span>
               </div>
 
-              <blockquote className="text-gray-600 italic mb-4">
+              <blockquote className="italic mb-4" style={{ color: '#4B5563' }}>
                 "{beforeAfterCases[activeIndex].testimonial}"
               </blockquote>
 
-              <p className="text-sm text-gray-500">
+              <p className="text-sm" style={{ color: '#6B7280' }}>
                 Ditangani oleh:{" "}
-                <span className="font-medium text-secondary">
+                <span className="font-medium" style={{ color: '#0F172A' }}>
                   {beforeAfterCases[activeIndex].doctor}
                 </span>
               </p>
             </div>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 };

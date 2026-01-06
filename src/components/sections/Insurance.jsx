@@ -1,21 +1,23 @@
 import { insurancePartners, paymentMethods } from "../../data/content";
-import Container from "../ui/Container";
-import SectionHeader from "../ui/SectionHeader";
-import Button from "../ui/Button";
 
 export const Insurance = () => {
   return (
     <section className="py-20 bg-white">
-      <Container>
-        <SectionHeader
-          title="Kemudahan Pembayaran untuk Anda"
-          subtitle="Berbagai opsi pembayaran untuk kenyamanan Anda"
-        />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style={{ color: '#0F172A' }}>
+            Kemudahan Pembayaran untuk Anda
+          </h2>
+          <p className="text-lg md:text-xl max-w-3xl mx-auto" style={{ color: '#6B7280' }}>
+            Berbagai opsi pembayaran untuk kenyamanan Anda
+          </p>
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Insurance Partners */}
-          <div className="bg-background rounded-3xl p-8">
-            <h3 className="text-xl font-bold text-secondary mb-6 text-center">
+          <div className="rounded-3xl p-8" style={{ backgroundColor: '#F0FDFA' }}>
+            <h3 className="text-xl font-bold mb-6 text-center" style={{ color: '#0F172A' }}>
               Asuransi yang Diterima
             </h3>
 
@@ -37,22 +39,25 @@ export const Insurance = () => {
             </p>
 
             <div className="text-center">
-              <Button variant="outline" size="sm">
+              <button
+                className="px-5 py-2.5 rounded-xl font-semibold transition-all border-2"
+                style={{ borderColor: '#0891B2', color: '#0891B2' }}
+              >
                 Cek apakah asuransi Anda tercover
-              </Button>
+              </button>
             </div>
           </div>
 
           {/* Payment Methods */}
-          <div className="bg-background rounded-3xl p-8">
-            <h3 className="text-xl font-bold text-secondary mb-6 text-center">
+          <div className="rounded-3xl p-8" style={{ backgroundColor: '#F0FDFA' }}>
+            <h3 className="text-xl font-bold mb-6 text-center" style={{ color: '#0F172A' }}>
               Metode Pembayaran
             </h3>
 
             <div className="space-y-6">
               {/* Cash */}
               <div className="bg-white rounded-xl p-4">
-                <h4 className="font-semibold text-secondary mb-2">Tunai</h4>
+                <h4 className="font-semibold mb-2" style={{ color: '#0F172A' }}>Tunai</h4>
                 <p className="text-sm text-gray-500">
                   Pembayaran langsung di kasir klinik
                 </p>
@@ -60,7 +65,7 @@ export const Insurance = () => {
 
               {/* Cards */}
               <div className="bg-white rounded-xl p-4">
-                <h4 className="font-semibold text-secondary mb-3">
+                <h4 className="font-semibold mb-3" style={{ color: '#0F172A' }}>
                   Kartu Kredit/Debit
                 </h4>
                 <div className="flex flex-wrap gap-2">
@@ -77,7 +82,7 @@ export const Insurance = () => {
 
               {/* E-Wallet */}
               <div className="bg-white rounded-xl p-4">
-                <h4 className="font-semibold text-secondary mb-3">
+                <h4 className="font-semibold mb-3" style={{ color: '#0F172A' }}>
                   QRIS & E-Wallet
                 </h4>
                 <div className="flex flex-wrap gap-2">
@@ -94,14 +99,15 @@ export const Insurance = () => {
 
               {/* Installment */}
               <div className="bg-white rounded-xl p-4">
-                <h4 className="font-semibold text-secondary mb-3">
+                <h4 className="font-semibold mb-3" style={{ color: '#0F172A' }}>
                   Cicilan 0% hingga 12 bulan
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {paymentMethods.installment.map((bank, index) => (
                     <span
                       key={index}
-                      className="bg-primary/10 px-3 py-1 rounded-lg text-sm text-primary font-medium"
+                      className="px-3 py-1 rounded-lg text-sm font-medium"
+                      style={{ backgroundColor: 'rgba(8, 145, 178, 0.1)', color: '#0891B2' }}
                     >
                       {bank}
                     </span>
@@ -111,7 +117,7 @@ export const Insurance = () => {
             </div>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 };
